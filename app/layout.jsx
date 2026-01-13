@@ -18,8 +18,8 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Excollo",
-  description: "Outcome driven innovation",
+  title: "SEO Article Generator",
+  description: "Generate comprehensive, search-engine-optimized content with AI",
 };
 
 export default function RootLayout({ children }) {
