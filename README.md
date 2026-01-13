@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SEO Article Generator
 
-## Getting Started
+A standalone web application for generating SEO-optimized articles using AI. Create comprehensive content with proper meta descriptions, strategic keyword placement, and compelling titles.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- AI-powered article generation
+- SEO-optimized content structure
+- Meta description and title generation
+- URL slug creation
+- Strategy summary
+- Markdown-formatted articles with proper heading hierarchy
+- Clean, modern UI with responsive design
+
+## Setup
+
+### Prerequisites
+
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
+
+1. Clone this repository:
+   ```bash
+   git clone <repository-url>
+   cd Excollo-Website-Next.js
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Configure environment variables (optional):
+   ```bash
+   # Copy the example file
+   cp env.example .env.local
+   
+   # Edit .env.local if you need to use a different webhook URL
+   ```
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Environment Variables
+
+- `NEXT_PUBLIC_WEBHOOK_URL`: The backend webhook URL for article generation (optional, defaults to production URL)
+
+## Deployment on Vercel
+
+### Quick Deploy
+
+1. **Import to Vercel**
+   - Go to [vercel.com](https://vercel.com)
+   - Click "New Project"
+   - Import your Git repository
+
+2. **Configure Build Settings**
+   - Framework Preset: **Next.js**
+   - Build Command: `npm run build`
+   - Output Directory: `.next`
+   - Install Command: `npm install`
+
+3. **Set Environment Variables** (Optional)
+   - Add `NEXT_PUBLIC_WEBHOOK_URL` if using a custom webhook
+   - Default production URL is already configured in the code
+
+4. **Deploy**
+   - Click "Deploy"
+   - Wait for build to complete
+   - Access your live site via the provided Vercel URL
+
+### Custom Domain (Optional)
+
+1. Go to your Vercel project settings
+2. Navigate to "Domains"
+3. Add your custom domain
+4. Configure DNS records as instructed
+
+## How It Works
+
+1. User enters a topic or keywords
+2. Form submits data to the configured webhook endpoint
+3. Backend AI workflow generates SEO-optimized article
+4. Results are displayed with:
+   - Article title
+   - URL slug
+   - Meta description
+   - Strategy summary
+   - Full article content with proper formatting
+
+## Backend
+
+This tool connects to an N8N webhook for article generation:
+- **Webhook ID**: `f0e8b760-7674-4021-9c53-e0c56acb5351`
+- **Production URL**: `https://n8n-excollo.azurewebsites.net/webhook/f0e8b760-7674-4021-9c53-e0c56acb5351`
+
+## Tech Stack
+
+- **Framework**: Next.js 16
+- **UI Library**: Material-UI (MUI) v7
+- **Styling**: Emotion (CSS-in-JS)
+- **Icons**: Material Icons
+- **Fonts**: Inter (Google Fonts)
+
+## Project Structure
+
+```
+├── app/
+│   ├── layout.jsx       # Root layout with metadata
+│   ├── page.jsx         # Main SEO Article Generator
+│   └── globals.css      # Global styles
+├── components/
+│   └── ClientProviders.jsx
+├── public/
+├── package.json
+├── next.config.mjs
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## License
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Proprietary - All rights reserved
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Support
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For issues or questions, please contact the development team.
